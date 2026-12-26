@@ -1,5 +1,6 @@
 # UiPath Studio generated / local cache
 **/.local/
+**/.storage/
 **/bin/
 **/obj/
 **/.tmh/config.json
