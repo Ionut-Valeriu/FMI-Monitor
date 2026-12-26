@@ -1,6 +1,6 @@
 {
   "Settings": {
-    "logF_BusinessProcessName": "Framework"
+    "logF_BusinessProcessName": "FMI_Dispatcher"
   },
   "Constants": {
     "MaxRetryNumber": 0,
