@@ -1,0 +1,24 @@
+# UiPath Studio generated / local cache
+**/.local/
+**/bin/
+**/obj/
+**/.tmh/config.json
+
+# Runtime temporary run folders (keep empty Temp folder via .gitkeep)
+Data/Temp/*
+!Data/Temp/.gitkeep
+
+# Local exception screenshots
+**/Exceptions_Screenshots/*.png
+
+# Build packages & Office lock files
+**/*.nupkg
+**/~$*.xlsx
+**/~$*.xls
+**/~$*.docx
+
+# OS / IDE files
+.vs/
+Thumbs.db
+Desktop.ini
+.DS_Store

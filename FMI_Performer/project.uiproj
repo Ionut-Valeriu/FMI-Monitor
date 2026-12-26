@@ -1,0 +1,6 @@
+{
+  "Name": "FMI_Performer",
+  "ProjectType": "Process",
+  "Description": "",
+  "MainFile": "Main.xaml"
+}

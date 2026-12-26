@@ -1,0 +1,20 @@
+{
+  "Pages": [
+    {
+      "Key": "burse",
+      "Url": "https://fmi.unibuc.ro/...",
+      "ContentSelector": "<html ... />",
+      "Keywords": ["bursă", "burse", "cuantum"]
+    }
+  ],
+  "FileTypes": [
+    { "UrlContains": ".pdf", "Type": "PdfNative" },
+    { "UrlContains": "spreadsheets", "Type": "GoogleSheet" },
+    { "UrlContains": ".xlsx", "Type": "Excel" }
+  ],
+  "EmailTo": "recipient@example.com",
+  "DemoMode": true,
+  "SnapshotPath": "Snapshots/Snapshot.xlsx",
+  "DemoSnapshotPath": "Snapshots/Snapshot_demo.xlsx",
+  "QueueName": "FMI_Pages"
+}

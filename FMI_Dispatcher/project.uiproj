@@ -1,0 +1,6 @@
+{
+  "Name": "FMI_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "",
+  "MainFile": "Main.xaml"
+}
