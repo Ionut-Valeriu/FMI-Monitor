@@ -1,7 +1,7 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="SendEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="SendEmail" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:umam="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umame="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Enums;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:umamm="clr-namespace:UiPath.MicrosoftOffice365.Activities.Mail.Models;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.MicrosoftOffice365.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Current execution temp folder containing *_diffs.xlsx and *_summary.txt files." Name="in_RunFolder" Type="InArgument(x:String)" />
-    <x:Property sap2010:Annotation.AnnotationText="Recipient email address (from Config.json -> EmailTo)." Name="in_EmailTo" Type="InArgument(x:String)" />
+    <x:Property sap2010:Annotation.AnnotationText="Recipient email address (or comma/semicolon-separated addresses) from Config.json -&gt; EmailTo." Name="in_EmailTo" Type="InArgument(x:String)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -20,6 +20,7 @@
       <x:String>System.Collections</x:String>
       <x:String>System.Collections.Generic</x:String>
       <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
       <x:String>System.Data</x:String>
       <x:String>System.Diagnostics</x:String>
       <x:String>System.Drawing</x:String>
@@ -27,14 +28,29 @@
       <x:String>System.Linq</x:String>
       <x:String>System.Linq.Expressions</x:String>
       <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
       <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Text</x:String>
       <x:String>System.Xml</x:String>
       <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
       <x:String>UiPath.Core</x:String>
       <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
       <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Models</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Productivity.Activities.Contracts</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities.Mail.Contracts</x:String>
+      <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -47,6 +63,8 @@
       <AssemblyReference>System.Data.Common</AssemblyReference>
       <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
       <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
       <AssemblyReference>System.Linq</AssemblyReference>
       <AssemblyReference>System.Linq.Expressions</AssemblyReference>
       <AssemblyReference>System.Drawing</AssemblyReference>
@@ -55,26 +73,458 @@
       <AssemblyReference>System.Core</AssemblyReference>
       <AssemblyReference>System.Xml</AssemblyReference>
       <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
       <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
       <AssemblyReference>UiPath.System.Activities</AssemblyReference>
       <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
       <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
       <AssemblyReference>System.Net.Mail</AssemblyReference>
       <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
       <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
       <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
       <AssemblyReference>System.Console</AssemblyReference>
       <AssemblyReference>System.Memory</AssemblyReference>
       <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Temporary STUB (Stream A) — SendEmail&#xA;To be implemented in Step 4 (builds HTML email from *_diffs.xlsx + *_summary.txt and sends using FMI_EmailCreds)." DisplayName="SendEmail" sap:VirtualizedContainerService.HintSize="486,260" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Stream A — SendEmail (Microsoft Outlook 365 Integration Service)&#xA;1. Reads all *_diffs.xlsx and matching *_summary.txt files from in_RunFolder.&#xA;2. Builds emailRecipients, emailSubject, and aggregated htmlBody (and saves email_preview.html in in_RunFolder).&#xA;3. Sends the HTML email using UiPath Integration Service (Microsoft Outlook 365 Send Email).&#xA;4. Wrapped in Try Catch: logs error and rethrows so End Process skips UpdateSnapshot on failure (Exception #5)." DisplayName="SendEmail" sap:VirtualizedContainerService.HintSize="1253,7391" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="s:String[]" Name="diffFiles" />
+      <Variable x:TypeArguments="s:String[]" Name="emailRecipients" />
+      <Variable x:TypeArguments="x:String" Name="emailSubject" />
+      <Variable x:TypeArguments="x:String" Name="htmlBody" />
+      <Variable x:TypeArguments="x:String" Name="pageKey" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dtPageDiffs" />
+      <Variable x:TypeArguments="x:String" Name="summaryPath" />
+      <Variable x:TypeArguments="x:String" Name="summaryText" />
+      <Variable x:TypeArguments="x:String" Name="safeSummary" />
+      <Variable x:TypeArguments="x:String" Name="rowStatus" />
+      <Variable x:TypeArguments="x:String" Name="rowType" />
+      <Variable x:TypeArguments="x:String" Name="rowKey" />
+      <Variable x:TypeArguments="x:String" Name="rowContent" />
+      <Variable x:TypeArguments="x:String" Name="rowUrl" />
+      <Variable x:TypeArguments="x:String" Name="statusBadgeStyle" />
+      <Variable x:TypeArguments="x:Int32" Default="0" Name="totalDiffCount" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Stub SendEmail" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[STUB SendEmail] RunFolder=&quot; &amp; If(in_RunFolder, &quot;&quot;) &amp; &quot; | EmailTo=&quot; &amp; If(in_EmailTo, &quot;&quot;)]" />
+    <TryCatch sap2010:Annotation.AnnotationText="Handles Exception #5 (Email sending error): logs the error and rethrows so End Process does NOT update the snapshot." DisplayName="Try Build and Send Notification Email" sap:VirtualizedContainerService.HintSize="722,7291" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Build HTML and Send Email" sap:VirtualizedContainerService.HintSize="720,6820" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence sap2010:Annotation.AnnotationText="Step 1: Validate inputs (in_RunFolder and in_EmailTo) and locate all *_diffs.xlsx files." DisplayName="1. Validate Inputs and Find Diff Files" sap:VirtualizedContainerService.HintSize="686,1029" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If Condition="[String.IsNullOrWhiteSpace(in_RunFolder) OrElse Not System.IO.Directory.Exists(in_RunFolder)]" DisplayName="Validate in_RunFolder Exists" sap:VirtualizedContainerService.HintSize="616,370" sap2010:WorkflowViewState.IdRef="If_1">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="Throw Missing RunFolder" Exception="[New System.IO.DirectoryNotFoundException(&quot;SendEmail failed: run folder does not exist: &quot; &amp; If(in_RunFolder, &quot;&lt;empty&gt;&quot;))]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+            <If Condition="[String.IsNullOrWhiteSpace(in_EmailTo)]" DisplayName="Validate in_EmailTo Provided" sap:VirtualizedContainerService.HintSize="616,370" sap2010:WorkflowViewState.IdRef="If_2">
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Throw DisplayName="Throw Missing EmailTo" Exception="[New System.ArgumentException(&quot;SendEmail failed: in_EmailTo is empty.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+            <Assign DisplayName="Get *_diffs.xlsx Files" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="Assign_1">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:String[]">[diffFiles]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:String[]">[System.IO.Directory.GetFiles(in_RunFolder, "*_diffs.xlsx")]</InArgument>
+              </Assign.Value>
+            </Assign>
+          </Sequence>
+          <If sap2010:Annotation.AnnotationText="Only build and send the email when at least one *_diffs.xlsx file is present in in_RunFolder." Condition="[diffFiles.Length &gt; 0]" DisplayName="If Diff Files Exist" sap:VirtualizedContainerService.HintSize="686,5731" sap2010:WorkflowViewState.IdRef="If_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence DisplayName="Build HTML and Send via Outlook 365" sap:VirtualizedContainerService.HintSize="684,5312" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <Sequence sap2010:Annotation.AnnotationText="Step 2: Build emailRecipients, emailSubject, and the consolidated HTML body from all *_diffs.xlsx and *_summary.txt files." DisplayName="2. Build Email Fields and Aggregated HTML Body" sap:VirtualizedContainerService.HintSize="650,4283" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign DisplayName="Build emailRecipients Array" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_19">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="s:String[]">[emailRecipients]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="s:String[]">[in_EmailTo.Split({","c, ";"c}, StringSplitOptions.RemoveEmptyEntries).Select(Function(addr) addr.Trim).ToArray]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Build emailSubject" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_20">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[emailSubject]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["[FMI Monitor] Modificări detectate pe site-ul FMI (" &amp; diffFiles.Length.ToString &amp; " pagini) - " &amp; Now.ToString("dd.MM.yyyy")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <Assign DisplayName="Init HTML Header" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_2">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[htmlBody]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">["&lt;!DOCTYPE html&gt;&lt;html&gt;&lt;head&gt;&lt;meta charset='utf-8'&gt;&lt;/head&gt;&lt;body style='font-family:Segoe UI,Arial,sans-serif;background:#f4f6f9;margin:0;padding:24px;color:#1f2937;'&gt;&lt;div style='max-width:860px;margin:0 auto;background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);'&gt;&lt;div style='background:#1a365d;color:#ffffff;padding:20px 24px;'&gt;&lt;h2 style='margin:0;font-size:20px;'&gt;Monitorizare Automată FMI — Modificări detectate&lt;/h2&gt;&lt;p style='margin:6px 0 0;font-size:13px;opacity:0.9;'&gt;Rulare: " &amp; Now.ToString("dd.MM.yyyy HH:mm") &amp; " | Pagini cu modificări: " &amp; diffFiles.Length.ToString &amp; "&lt;/p&gt;&lt;/div&gt;&lt;div style='padding:20px 24px;'&gt;"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each Diff File" sap:VirtualizedContainerService.HintSize="616,3234" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[diffFiles]">
+                    <ui:ForEach.Body>
+                      <ActivityAction x:TypeArguments="x:String">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="x:String" Name="diffFilePath" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Append Page Section to HTML" sap:VirtualizedContainerService.HintSize="522,3103" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Assign DisplayName="Extract pageKey from Filename" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[pageKey]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[System.IO.Path.GetFileNameWithoutExtension(diffFilePath).Replace("_diffs", "")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <ui:ReadRange AddHeaders="True" DataTable="[dtPageDiffs]" DisplayName="Read Page Diffs Excel" sap:VirtualizedContainerService.HintSize="400,120" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="Diffs" WorkbookPath="[diffFilePath]">
+                            <ui:ReadRange.Range>
+                              <InArgument x:TypeArguments="x:String">
+                                <Literal x:TypeArguments="x:String" Value="" />
+                              </InArgument>
+                            </ui:ReadRange.Range>
+                          </ui:ReadRange>
+                          <Assign DisplayName="Increment totalDiffCount" sap:VirtualizedContainerService.HintSize="400,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Int32">[totalDiffCount]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Int32">[totalDiffCount + If(dtPageDiffs IsNot Nothing, dtPageDiffs.Rows.Count, 0)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Build summaryPath" sap:VirtualizedContainerService.HintSize="400,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[summaryPath]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_RunFolder, pageKey &amp; "_summary.txt")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Read Summary Text If Exists" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_6">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[summaryText]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[If(System.IO.File.Exists(summaryPath), System.IO.File.ReadAllText(summaryPath, System.Text.Encoding.UTF8).Trim, String.Empty)]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="HTML-Encode Summary" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_7">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[safeSummary]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[summaryText.Replace("&amp;", "&amp;amp;").Replace("&lt;", "&amp;lt;").Replace("&gt;", "&amp;gt;").Replace("""", "&amp;quot;").Replace(Environment.NewLine, "&lt;br/&gt;").Replace(vbLf, "&lt;br/&gt;")]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <Assign DisplayName="Append Page Section Header and Summary" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_8">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[htmlBody]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[htmlBody &amp; "&lt;div style='margin-bottom:24px;border:1px solid #e5e7eb;border-radius:6px;overflow:hidden;'&gt;&lt;div style='background:#edf2f7;padding:10px 14px;font-weight:600;font-size:15px;color:#1a365d;'&gt;Pagina: " &amp; pageKey.ToUpper &amp; " (" &amp; If(dtPageDiffs IsNot Nothing, dtPageDiffs.Rows.Count.ToString, "0") &amp; " modificări)&lt;/div&gt;" &amp; If(Not String.IsNullOrWhiteSpace(safeSummary), "&lt;div style='background:#f0f7ff;border-left:4px solid #2b6cb0;margin:12px 14px;padding:10px 12px;font-size:13px;line-height:1.5;'&gt;&lt;strong&gt;Rezumat AI:&lt;/strong&gt; " &amp; safeSummary &amp; "&lt;/div&gt;", "") &amp; "&lt;table style='width:100%;border-collapse:collapse;font-size:13px;'&gt;&lt;thead&gt;&lt;tr style='background:#f9fafb;text-align:left;border-top:1px solid #e5e7eb;border-bottom:1px solid #e5e7eb;'&gt;&lt;th style='padding:8px 10px;'&gt;Status&lt;/th&gt;&lt;th style='padding:8px 10px;'&gt;Tip&lt;/th&gt;&lt;th style='padding:8px 10px;'&gt;Element&lt;/th&gt;&lt;th style='padding:8px 10px;'&gt;Conținut&lt;/th&gt;&lt;th style='padding:8px 10px;'&gt;Sursă&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;"]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                          <If Condition="[dtPageDiffs IsNot Nothing AndAlso dtPageDiffs.Rows.Count &gt; 0]" DisplayName="If Diff Rows Exist, Append Table Rows" sap:VirtualizedContainerService.HintSize="488,1829" sap2010:WorkflowViewState.IdRef="If_4">
+                            <If.Then>
+                              <Sequence DisplayName="Append Each Diff Row" sap:VirtualizedContainerService.HintSize="486,1633" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each Diff Row" sap:VirtualizedContainerService.HintSize="452,1573" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[dtPageDiffs.Rows]">
+                                  <ui:ForEach.Body>
+                                    <ActivityAction x:TypeArguments="sd:DataRow">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="sd:DataRow" Name="diffRow" />
+                                      </ActivityAction.Argument>
+                                      <Sequence DisplayName="Format and Append Row" sap:VirtualizedContainerService.HintSize="450,1451" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <Assign DisplayName="Get rowStatus" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_9">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowStatus]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(dtPageDiffs.Columns.Contains("Status") AndAlso diffRow("Status") IsNot Nothing, diffRow("Status").ToString.Trim, "Nou").Replace("&amp;", "&amp;amp;").Replace("&lt;", "&amp;lt;").Replace("&gt;", "&amp;gt;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Get rowType" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_10">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowType]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(dtPageDiffs.Columns.Contains("ItemType") AndAlso diffRow("ItemType") IsNot Nothing, diffRow("ItemType").ToString.Trim, "").Replace("&amp;", "&amp;amp;").Replace("&lt;", "&amp;lt;").Replace("&gt;", "&amp;gt;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Get rowKey" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_11">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowKey]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(dtPageDiffs.Columns.Contains("ItemKey") AndAlso diffRow("ItemKey") IsNot Nothing, diffRow("ItemKey").ToString.Trim, "").Replace("&amp;", "&amp;amp;").Replace("&lt;", "&amp;lt;").Replace("&gt;", "&amp;gt;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Get rowContent (Truncated to 250 chars)" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_12">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowContent]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(dtPageDiffs.Columns.Contains("Content") AndAlso diffRow("Content") IsNot Nothing, diffRow("Content").ToString.Trim, "")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Trim and Encode rowContent" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_13">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowContent]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(rowContent.Length &gt; 250, rowContent.Substring(0, 250) &amp; "...", rowContent).Replace("&amp;", "&amp;amp;").Replace("&lt;", "&amp;lt;").Replace("&gt;", "&amp;gt;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Get rowUrl" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_14">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[rowUrl]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(dtPageDiffs.Columns.Contains("SourceUrl") AndAlso diffRow("SourceUrl") IsNot Nothing, diffRow("SourceUrl").ToString.Trim, "").Replace("""", "&amp;quot;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Set Status Badge Style" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="Assign_15">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[statusBadgeStyle]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[If(rowStatus.Equals("Modificat", StringComparison.OrdinalIgnoreCase), "background:#fef3c7;color:#92400e;", "background:#dcfce7;color:#166534;")]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                        <Assign DisplayName="Append HTML Table Row" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_16">
+                                          <Assign.To>
+                                            <OutArgument x:TypeArguments="x:String">[htmlBody]</OutArgument>
+                                          </Assign.To>
+                                          <Assign.Value>
+                                            <InArgument x:TypeArguments="x:String">[htmlBody &amp; "&lt;tr style='border-bottom:1px solid #f3f4f6;'&gt;&lt;td style='padding:8px 10px;'&gt;&lt;span style='padding:2px 8px;border-radius:12px;font-weight:600;font-size:12px;" &amp; statusBadgeStyle &amp; "'&gt;" &amp; rowStatus &amp; "&lt;/span&gt;&lt;/td&gt;&lt;td style='padding:8px 10px;'&gt;" &amp; rowType &amp; "&lt;/td&gt;&lt;td style='padding:8px 10px;'&gt;" &amp; rowKey &amp; "&lt;/td&gt;&lt;td style='padding:8px 10px;'&gt;" &amp; rowContent &amp; "&lt;/td&gt;&lt;td style='padding:8px 10px;'&gt;" &amp; If(Not String.IsNullOrWhiteSpace(rowUrl), "&lt;a href='" &amp; rowUrl &amp; "' style='color:#2b6cb0;'&gt;Deschide&lt;/a&gt;", "-") &amp; "&lt;/td&gt;&lt;/tr&gt;"]</InArgument>
+                                          </Assign.Value>
+                                        </Assign>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:ForEach.Body>
+                                </ui:ForEach>
+                              </Sequence>
+                            </If.Then>
+                            <If.Else>
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </If.Else>
+                          </If>
+                          <Assign DisplayName="Close Page Section HTML" sap:VirtualizedContainerService.HintSize="488,166" sap2010:WorkflowViewState.IdRef="Assign_17">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:String">[htmlBody]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:String">[htmlBody &amp; "&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;"]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:ForEach.Body>
+                  </ui:ForEach>
+                  <Assign DisplayName="Append HTML Footer" sap:VirtualizedContainerService.HintSize="616,175" sap2010:WorkflowViewState.IdRef="Assign_18">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:String">[htmlBody]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:String">[htmlBody &amp; "&lt;/div&gt;&lt;div style='background:#f9fafb;padding:12px 24px;font-size:12px;color:#6b7280;border-top:1px solid #e5e7eb;'&gt;Email generat automat de FMI Website Monitor (UiPath RPA). Total modificări raportate: " &amp; totalDiffCount.ToString &amp; ".&lt;/div&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;"]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" sap2010:Annotation.AnnotationText="Saves a local preview copy (email_preview.html) in in_RunFolder for debugging and verification." DisplayName="Save HTML Preview in RunFolder" FileName="[System.IO.Path.Combine(in_RunFolder, &quot;email_preview.html&quot;)]" sap:VirtualizedContainerService.HintSize="616,212" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[htmlBody]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:WriteTextFile>
+                </Sequence>
+                <Sequence sap2010:Annotation.AnnotationText="Step 3: Sends the aggregated HTML email via Microsoft Outlook 365 Integration Service (SaveAsDraft = False)." DisplayName="3. Send Email via Microsoft Outlook 365 (Integration Service)" sap:VirtualizedContainerService.HintSize="650,969" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <umam:SendMailConnections ArgumentAttachmentPaths="{x:Null}" AttachmentList="{x:Null}" AttachmentPaths="{x:Null}" Attachments="{x:Null}" Bcc="{x:Null}" Cc="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" MailboxBackup="{x:Reference __ReferenceID1}" ReplyTo="{x:Null}" SensitivityLabelId="{x:Null}" TextBody="{x:Null}" AttachmentInputMode="Existing" AuthScopesInvalid="False" Body="[htmlBody]" ConnectionId="7b5709af-c430-42b5-babf-4434ba0f6e2f" DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="616,440" sap2010:WorkflowViewState.IdRef="SendMailConnections_1" Importance="Normal" InputType="HTML" IsDeliveryReceiptRequested="False" IsReadReceiptRequested="False" SaveAsDraft="False" Subject="[emailSubject]" To="[emailRecipients]" UseConnectionService="True" UseSharedMailbox="False">
+                    <umam:SendMailConnections.AttachmentsBackup>
+                      <usau:BackupSlot x:TypeArguments="umame:AttachmentInputMode" StoredValue="Existing">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:AttachmentInputMode, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </umam:SendMailConnections.AttachmentsBackup>
+                    <umam:SendMailConnections.InputTypeBackup>
+                      <usau:BackupSlot x:TypeArguments="umame:BodyInputType" StoredValue="HTML">
+                        <usau:BackupSlot.BackupValues>
+                          <scg:Dictionary x:TypeArguments="umame:BodyInputType, scg:List(x:Object)" />
+                        </usau:BackupSlot.BackupValues>
+                      </usau:BackupSlot>
+                    </umam:SendMailConnections.InputTypeBackup>
+                    <umam:SendMailConnections.Mailbox>
+                      <InArgument x:TypeArguments="x:String" x:Name="__ReferenceID0" />
+                    </umam:SendMailConnections.Mailbox>
+                    <umam:SendMailConnections.MailboxArg>
+                      <umamm:MailboxArgument SharedMailbox="{x:Reference __ReferenceID0}" UseSharedMailbox="False">
+                        <umamm:MailboxArgument.Backup>
+                          <usau:BackupSlot x:TypeArguments="umame:MailboxSelectionMode" x:Name="__ReferenceID1" StoredValue="NoMailbox">
+                            <usau:BackupSlot.BackupValues>
+                              <scg:Dictionary x:TypeArguments="umame:MailboxSelectionMode, scg:List(x:Object)" />
+                            </usau:BackupSlot.BackupValues>
+                          </usau:BackupSlot>
+                        </umamm:MailboxArgument.Backup>
+                      </umamm:MailboxArgument>
+                    </umam:SendMailConnections.MailboxArg>
+                  </umam:SendMailConnections>
+                  <ui:LogMessage DisplayName="Log Email Sent Successfully" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Notification email sent successfully to '&quot; &amp; in_EmailTo &amp; &quot;' (&quot; &amp; diffFiles.Length.ToString &amp; &quot; page(s), &quot; &amp; totalDiffCount.ToString &amp; &quot; change(s)).&quot;]" />
+                </Sequence>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="No Diff Files Found" sap:VirtualizedContainerService.HintSize="684,226" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:LogMessage DisplayName="Log No Diff Files to Email" sap:VirtualizedContainerService.HintSize="650,166" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Warn" Message="[&quot;SendEmail called but no *_diffs.xlsx files were found in: &quot; &amp; in_RunFolder]" />
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="emailEx" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Log and Rethrow Email Error" sap:VirtualizedContainerService.HintSize="720,283" sap2010:WorkflowViewState.IdRef="Sequence_16">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Error SendEmail Failed" sap:VirtualizedContainerService.HintSize="686,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Error" Message="[&quot;SendEmail failed (recipient=&quot; &amp; If(in_EmailTo, &quot;&quot;) &amp; &quot;): &quot; &amp; emailEx.Message]" />
+              <Rethrow DisplayName="Rethrow Email Exception" sap:VirtualizedContainerService.HintSize="686,48" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="720,25" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
   </Sequence>
 </Activity>
