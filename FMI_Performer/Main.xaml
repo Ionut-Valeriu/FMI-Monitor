@@ -114,7 +114,7 @@
       <AssemblyReference>UiPath.Platform</AssemblyReference>
     </scg:List>
   </TextExpression.ReferencesForImplementation>
-  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="FMI_Performer (FMI Website Monitor - REFramework)&#xA;Processes Orchestrator queue items (FMI_Pages) to monitor FMI web pages, detect changes against snapshots, summarize updates, and send notifications.&#xA;&#xA;Custom changes map in Main.xaml:&#xA;• Initialization → If first run → FMI Custom Setup: loads Orchestrator asset 'FMI_DataFolder', reads external Config.json via Workflows\GetConfig.xaml, sets Config('OrchestratorQueueName'), creates timestamped Temp runFolder, and selects activeSnapshotPath (Demo vs Production).&#xA;• Global variables initialized on first run: dataFolder, jsonConfig, runFolder, activeSnapshotPath." DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="946,856" sap2010:WorkflowViewState.IdRef="StateMachine_1">
+  <StateMachine InitialState="{x:Reference __ReferenceID3}" sap2010:Annotation.AnnotationText="FMI_Performer (FMI Website Monitor - REFramework)&#xA;Processes Orchestrator queue items (FMI_Pages) to monitor FMI web pages, detect changes against snapshots, summarize updates, and send notifications.&#xA;&#xA;Custom changes map in Main.xaml:&#xA;• Initialization → If first run → FMI Custom Setup: loads Orchestrator asset 'FMI_DataFolder', reads external Config.json via Workflows\GetConfig.xaml, sets Config('OrchestratorQueueName'), creates timestamped Temp runFolder, and selects activeSnapshotPath (Demo vs Production).&#xA;• Process Transaction → Invoke Process workflow: passes jsonConfig, runFolder, activeSnapshotPath to Framework\Process.xaml.&#xA;• End Process → FMI Custom End Process: aggregates *_diffs.xlsx / *_items.xlsx in runFolder, invokes SendEmail.xaml (if diffs exist), and invokes UpdateSnapshot.xaml only when email succeeds (or when no diffs exist).&#xA;• Global variables initialized on first run: dataFolder, jsonConfig, runFolder, activeSnapshotPath." DisplayName="General Business Process" sap:VirtualizedContainerService.HintSize="946,856" sap2010:WorkflowViewState.IdRef="StateMachine_1">
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -295,10 +295,13 @@
                           <InArgument x:TypeArguments="ui:BusinessRuleException">[Nothing]</InArgument>
                         </Assign.Value>
                       </Assign>
-                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Executes the FMI monitoring business logic for the current TransactionItem inside Framework\Process.xaml." DisplayName="Invoke Process workflow" sap:VirtualizedContainerService.HintSize="451.2,206.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="Framework\Process.xaml">
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Executes the FMI monitoring business logic for the current TransactionItem inside Framework\Process.xaml (passes jsonConfig, runFolder, activeSnapshotPath)." DisplayName="Invoke Process workflow" sap:VirtualizedContainerService.HintSize="451.2,206.4" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_24" UnSafe="False" WorkflowFileName="Framework\Process.xaml">
                         <ui:InvokeWorkflowFile.Arguments>
                           <InArgument x:TypeArguments="ui:QueueItem" x:Key="in_TransactionItem">[TransactionItem]</InArgument>
                           <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[Config]</InArgument>
+                          <InArgument x:TypeArguments="njl:JObject" x:Key="in_JsonConfig">[jsonConfig]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_RunFolder">[runFolder]</InArgument>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_SnapshotPath">[activeSnapshotPath]</InArgument>
                         </ui:InvokeWorkflowFile.Arguments>
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -872,9 +875,195 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <Transition.To>
-                            <State x:Name="__ReferenceID1" sap2010:Annotation.AnnotationText="End process and close all applications used." DisplayName="End Process" sap:VirtualizedContainerService.HintSize="200,109.6" sap2010:WorkflowViewState.IdRef="State_1" IsFinal="True">
+                            <State x:Name="__ReferenceID1" sap2010:Annotation.AnnotationText="End process: runs FMI aggregation (SendEmail + UpdateSnapshot) and closes all applications used." DisplayName="End Process" sap:VirtualizedContainerService.HintSize="200,109.6" sap2010:WorkflowViewState.IdRef="State_1" IsFinal="True">
                               <State.Entry>
-                                <TryCatch DisplayName="Try to close all aplications" sap:VirtualizedContainerService.HintSize="451.2,532" sap2010:WorkflowViewState.IdRef="TryCatch_13">
+                                <Sequence sap2010:Annotation.AnnotationText="End Process flow:&#xA;1. FMI Custom End Process (aggregate diffs in runFolder → SendEmail → UpdateSnapshot only if email succeeds or no diffs).&#xA;2. Standard REFramework CloseAllApplications / KillAllProcesses / TerminateWorkflow." DisplayName="End Process Sequence" sap:VirtualizedContainerService.HintSize="520,1400" sap2010:WorkflowViewState.IdRef="Sequence_60">
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                  <Sequence sap2010:Annotation.AnnotationText="Aggregates per-page results from runFolder:&#xA;• Skips if Initialization failed (SystemException IsNot Nothing) or no *_items.xlsx exist.&#xA;• If *_diffs.xlsx exist: invokes SendEmail.xaml, then invokes UpdateSnapshot.xaml ONLY if SendEmail succeeds.&#xA;• If no *_diffs.xlsx exist (first run or no changes) but *_items.xlsx exist: skips email and invokes UpdateSnapshot.xaml.&#xA;• On error (Exception #5): logs Error and does NOT update snapshot so diffs are retried on the next run." DisplayName="FMI Custom End Process (Email &amp; Snapshot)" sap:VirtualizedContainerService.HintSize="486,900" sap2010:WorkflowViewState.IdRef="Sequence_61">
+                                    <Sequence.Variables>
+                                      <Variable x:TypeArguments="s:String[]" Name="diffFiles" />
+                                      <Variable x:TypeArguments="s:String[]" Name="itemFiles" />
+                                    </Sequence.Variables>
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:Comment DisplayName="Comment - FMI Aggregation Guard" sap:VirtualizedContainerService.HintSize="452,110" sap2010:WorkflowViewState.IdRef="Comment_3" Text="CUSTOM FMI END PROCESS&#xA;Sends one aggregated HTML email if *_diffs.xlsx exist in runFolder. Updates Snapshot ONLY if email succeeds (or on first run / no diffs when *_items.xlsx exist)." />
+                                    <If sap2010:Annotation.AnnotationText="Only run aggregation if Initialization succeeded and runFolder + jsonConfig are available." Condition="[SystemException Is Nothing AndAlso jsonConfig IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(runFolder) AndAlso System.IO.Directory.Exists(runFolder)]" DisplayName="If Run Initialized Successfully" sap:VirtualizedContainerService.HintSize="452,720" sap2010:WorkflowViewState.IdRef="If_15">
+                                      <sap:WorkflowViewStateService.ViewState>
+                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                        </scg:Dictionary>
+                                      </sap:WorkflowViewStateService.ViewState>
+                                      <If.Then>
+                                        <Sequence DisplayName="Run Aggregation" sap:VirtualizedContainerService.HintSize="450,620" sap2010:WorkflowViewState.IdRef="Sequence_62">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <TryCatch sap2010:Annotation.AnnotationText="Catches Exception #5 (SendEmail failure) or UpdateSnapshot failure. If SendEmail throws, UpdateSnapshot is skipped so changes are not lost." DisplayName="Try SendEmail and UpdateSnapshot" sap:VirtualizedContainerService.HintSize="416,560" sap2010:WorkflowViewState.IdRef="TryCatch_14">
+                                            <sap:WorkflowViewStateService.ViewState>
+                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                              </scg:Dictionary>
+                                            </sap:WorkflowViewStateService.ViewState>
+                                            <TryCatch.Try>
+                                              <Sequence DisplayName="Check Artifacts and Aggregate" sap:VirtualizedContainerService.HintSize="414,500" sap2010:WorkflowViewState.IdRef="Sequence_63">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                                <Assign DisplayName="Find *_items.xlsx in runFolder" sap:VirtualizedContainerService.HintSize="380,114" sap2010:WorkflowViewState.IdRef="Assign_33">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="s:String[]">[itemFiles]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="s:String[]">[System.IO.Directory.GetFiles(runFolder, "*_items.xlsx")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <Assign DisplayName="Find *_diffs.xlsx in runFolder" sap:VirtualizedContainerService.HintSize="380,114" sap2010:WorkflowViewState.IdRef="Assign_34">
+                                                  <Assign.To>
+                                                    <OutArgument x:TypeArguments="s:String[]">[diffFiles]</OutArgument>
+                                                  </Assign.To>
+                                                  <Assign.Value>
+                                                    <InArgument x:TypeArguments="s:String[]">[System.IO.Directory.GetFiles(runFolder, "*_diffs.xlsx")]</InArgument>
+                                                  </Assign.Value>
+                                                </Assign>
+                                                <ui:LogMessage DisplayName="Log End Process Artifact Counts" sap:VirtualizedContainerService.HintSize="380,175" sap2010:WorkflowViewState.IdRef="LogMessage_37" Level="Info" Message="[&quot;End Process aggregation: found &quot; &amp; itemFiles.Length.ToString &amp; &quot; *_items.xlsx and &quot; &amp; diffFiles.Length.ToString &amp; &quot; *_diffs.xlsx in &quot; &amp; runFolder]" />
+                                                <If sap2010:Annotation.AnnotationText="If at least one *_diffs.xlsx exists, send the aggregated HTML email first, then update the snapshot." Condition="[diffFiles.Length &gt; 0]" DisplayName="If Diffs Exist, Send Email and Update Snapshot" sap:VirtualizedContainerService.HintSize="380,500" sap2010:WorkflowViewState.IdRef="If_16">
+                                                  <sap:WorkflowViewStateService.ViewState>
+                                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                    </scg:Dictionary>
+                                                  </sap:WorkflowViewStateService.ViewState>
+                                                  <If.Then>
+                                                    <Sequence DisplayName="Send Email Then Update Snapshot" sap:VirtualizedContainerService.HintSize="378,420" sap2010:WorkflowViewState.IdRef="Sequence_64">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Sends one aggregated HTML notification email containing all changed pages and AI summaries." DisplayName="Invoke SendEmail Workflow" sap:VirtualizedContainerService.HintSize="344,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_31" UnSafe="False" WorkflowFileName="Workflows\SendEmail.xaml">
+                                                        <ui:InvokeWorkflowFile.Arguments>
+                                                          <InArgument x:TypeArguments="x:String" x:Key="in_RunFolder">[runFolder]</InArgument>
+                                                          <InArgument x:TypeArguments="x:String" x:Key="in_EmailTo">[jsonConfig("EmailTo").ToString]</InArgument>
+                                                        </ui:InvokeWorkflowFile.Arguments>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </ui:InvokeWorkflowFile>
+                                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Runs ONLY if SendEmail succeeded — updates activeSnapshotPath with all *_items.xlsx from this run." DisplayName="Invoke UpdateSnapshot Workflow (After Email)" sap:VirtualizedContainerService.HintSize="344,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_32" UnSafe="False" WorkflowFileName="Workflows\UpdateSnapshot.xaml">
+                                                        <ui:InvokeWorkflowFile.Arguments>
+                                                          <InArgument x:TypeArguments="x:String" x:Key="in_RunFolder">[runFolder]</InArgument>
+                                                          <InArgument x:TypeArguments="x:String" x:Key="in_SnapshotPath">[activeSnapshotPath]</InArgument>
+                                                        </ui:InvokeWorkflowFile.Arguments>
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                      </ui:InvokeWorkflowFile>
+                                                    </Sequence>
+                                                  </If.Then>
+                                                  <If.Else>
+                                                    <Sequence DisplayName="No Diffs - Check If Pages Were Processed" sap:VirtualizedContainerService.HintSize="378,420" sap2010:WorkflowViewState.IdRef="Sequence_65">
+                                                      <sap:WorkflowViewStateService.ViewState>
+                                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                        </scg:Dictionary>
+                                                      </sap:WorkflowViewStateService.ViewState>
+                                                      <If sap2010:Annotation.AnnotationText="If pages were processed (first run or no changes), skip email and still update the snapshot. If queue was empty (0 *_items.xlsx), skip both." Condition="[itemFiles.Length &gt; 0]" DisplayName="If Any *_items.xlsx Exist, Update Snapshot Only" sap:VirtualizedContainerService.HintSize="344,360" sap2010:WorkflowViewState.IdRef="If_17">
+                                                        <sap:WorkflowViewStateService.ViewState>
+                                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                                          </scg:Dictionary>
+                                                        </sap:WorkflowViewStateService.ViewState>
+                                                        <If.Then>
+                                                          <Sequence DisplayName="Update Snapshot Without Email" sap:VirtualizedContainerService.HintSize="342,360" sap2010:WorkflowViewState.IdRef="Sequence_66">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <ui:LogMessage DisplayName="Log No Diffs - Skipping Email" sap:VirtualizedContainerService.HintSize="308,175" sap2010:WorkflowViewState.IdRef="LogMessage_38" Level="Info" Message="[&quot;No diffs found (first run or no changes). Skipping SendEmail and updating snapshot.&quot;]" />
+                                                            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke UpdateSnapshot Workflow (No Diffs)" sap:VirtualizedContainerService.HintSize="308,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_33" UnSafe="False" WorkflowFileName="Workflows\UpdateSnapshot.xaml">
+                                                              <ui:InvokeWorkflowFile.Arguments>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="in_RunFolder">[runFolder]</InArgument>
+                                                                <InArgument x:TypeArguments="x:String" x:Key="in_SnapshotPath">[activeSnapshotPath]</InArgument>
+                                                              </ui:InvokeWorkflowFile.Arguments>
+                                                            </ui:InvokeWorkflowFile>
+                                                          </Sequence>
+                                                        </If.Then>
+                                                        <If.Else>
+                                                          <Sequence DisplayName="Empty Run - Skip Email and Snapshot" sap:VirtualizedContainerService.HintSize="342,235" sap2010:WorkflowViewState.IdRef="Sequence_67">
+                                                            <sap:WorkflowViewStateService.ViewState>
+                                                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                              </scg:Dictionary>
+                                                            </sap:WorkflowViewStateService.ViewState>
+                                                            <ui:LogMessage DisplayName="Log Empty Run" sap:VirtualizedContainerService.HintSize="308,175" sap2010:WorkflowViewState.IdRef="LogMessage_39" Level="Info" Message="[&quot;No pages were processed in this run (no *_items.xlsx found). Skipping SendEmail and UpdateSnapshot.&quot;]" />
+                                                          </Sequence>
+                                                        </If.Else>
+                                                      </If>
+                                                    </Sequence>
+                                                  </If.Else>
+                                                </If>
+                                              </Sequence>
+                                            </TryCatch.Try>
+                                            <TryCatch.Catches>
+                                              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_21">
+                                                <ActivityAction x:TypeArguments="s:Exception">
+                                                  <ActivityAction.Argument>
+                                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="aggEx" />
+                                                  </ActivityAction.Argument>
+                                                  <Sequence DisplayName="Log Aggregation Error (No Snapshot Update)" sap:VirtualizedContainerService.HintSize="414,235" sap2010:WorkflowViewState.IdRef="Sequence_68">
+                                                    <sap:WorkflowViewStateService.ViewState>
+                                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                                      </scg:Dictionary>
+                                                    </sap:WorkflowViewStateService.ViewState>
+                                                    <ui:LogMessage DisplayName="Log Error Aggregation Failed" sap:VirtualizedContainerService.HintSize="380,175" sap2010:WorkflowViewState.IdRef="LogMessage_40" Level="Error" Message="[&quot;End Process aggregation failed (snapshot was NOT updated if SendEmail failed): &quot; &amp; aggEx.Message &amp; &quot; at Source: &quot; &amp; aggEx.Source]" />
+                                                  </Sequence>
+                                                </ActivityAction>
+                                              </Catch>
+                                            </TryCatch.Catches>
+                                            <TryCatch.Finally>
+                                              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="414,25" sap2010:WorkflowViewState.IdRef="Sequence_69">
+                                                <sap:WorkflowViewStateService.ViewState>
+                                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                                  </scg:Dictionary>
+                                                </sap:WorkflowViewStateService.ViewState>
+                                              </Sequence>
+                                            </TryCatch.Finally>
+                                          </TryCatch>
+                                        </Sequence>
+                                      </If.Then>
+                                      <If.Else>
+                                        <Sequence DisplayName="Skip Aggregation After Init Error" sap:VirtualizedContainerService.HintSize="450,235" sap2010:WorkflowViewState.IdRef="Sequence_70">
+                                          <sap:WorkflowViewStateService.ViewState>
+                                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                            </scg:Dictionary>
+                                          </sap:WorkflowViewStateService.ViewState>
+                                          <ui:LogMessage DisplayName="Log Skipping Aggregation" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_41" Level="Warn" Message="[&quot;Skipping FMI End Process aggregation because Initialization did not complete cleanly or runFolder is missing.&quot;]" />
+                                        </Sequence>
+                                      </If.Else>
+                                    </If>
+                                  </Sequence>
+                                  <TryCatch DisplayName="Try to close all aplications" sap:VirtualizedContainerService.HintSize="486,532" sap2010:WorkflowViewState.IdRef="TryCatch_13">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -973,8 +1162,9 @@
                                         </If.Else>
                                       </If>
                                     </Sequence>
-                                  </TryCatch.Finally>
-                                </TryCatch>
+                                    </TryCatch.Finally>
+                                  </TryCatch>
+                                </Sequence>
                               </State.Entry>
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
