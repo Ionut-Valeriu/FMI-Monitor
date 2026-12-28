@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Contestațiile se pot de…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "fP7f3j0rF0KukEMi47bBow",
+  "Reference": "jkrSxXQhukibuqfkCh9_Fg/fP7f3j0rF0KukEMi47bBow",
+  "ParentRef": "jkrSxXQhukibuqfkCh9_Fg/VHPmNoZhrkS07-MVnfjeUg",
+  "Created": "2026-12-28T13:36:39.689369Z",
+  "Updated": "2026-12-28T13:36:39.689369Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

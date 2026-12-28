@@ -1,0 +1,14 @@
+﻿{
+  "Name": "Depunere cereri burse s…",
+  "Type": "Element",
+  "TaxonomyType": "Label",
+  "Id": "22uqIfC7-kC4JLpAu7qnSg",
+  "Reference": "jkrSxXQhukibuqfkCh9_Fg/22uqIfC7-kC4JLpAu7qnSg",
+  "ParentRef": "jkrSxXQhukibuqfkCh9_Fg/VHPmNoZhrkS07-MVnfjeUg",
+  "Created": "2026-12-28T13:43:16.264155Z",
+  "Updated": "2026-12-28T13:43:16.264155Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

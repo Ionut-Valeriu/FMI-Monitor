@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="ScrapePage" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="ScrapePage" this:ScrapePage.in_PageKey="[&quot;burse&quot;]" this:ScrapePage.in_Url="[&quot;https://fmi.unibuc.ro/studenti/burse/&quot;]" this:ScrapePage.in_ContentSelector="[&quot;*entry-content*&quot;]" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:this="clr-namespace:" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Page key from Config.json (e.g., burse, cazare, practica, anunturi, examene)." Name="in_PageKey" Type="InArgument(x:String)" />
     <x:Property sap2010:Annotation.AnnotationText="URL of the FMI web page to monitor." Name="in_Url" Type="InArgument(x:String)" />
@@ -40,6 +40,19 @@
       <x:String>System.Windows.Markup</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>Windows.Win32.Foundation</x:String>
+      <x:String>Windows.Win32.Graphics.GdiPlus</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Services.RuntimeAnalyze.Contracts</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.ExtractData</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -80,17 +93,39 @@
       <AssemblyReference>System.Private.Uri</AssemblyReference>
       <AssemblyReference>System.Collections</AssemblyReference>
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.FTP.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="STUB (Stream B) — ScrapePage&#xA;To be replaced with real web scraping logic for fmi.unibuc.ro.&#xA;Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) with 1 dummy test row each." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="520,1200" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="STUB (Stream B) — ScrapePage&#xA;To be replaced with real web scraping logic for fmi.unibuc.ro.&#xA;Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) with 1 dummy test row each." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="897.2,3067.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="pageText" />
+    </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Stub ScrapePage" sap:VirtualizedContainerService.HintSize="486,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[STUB ScrapePage] PageKey=&quot; &amp; If(in_PageKey, &quot;&quot;) &amp; &quot; | Url=&quot; &amp; If(in_Url, &quot;&quot;) &amp; &quot; | Selector=&quot; &amp; If(in_ContentSelector, &quot;&quot;)]" />
-    <Assign sap2010:Annotation.AnnotationText="Initializes out_Items using the frozen ExtractedItems schema." DisplayName="Init out_Items DataTable" sap:VirtualizedContainerService.HintSize="486,145" sap2010:WorkflowViewState.IdRef="Assign_1">
+    <ui:LogMessage DisplayName="Log Stub ScrapePage" sap:VirtualizedContainerService.HintSize="721.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;[STUB ScrapePage] PageKey=&quot; &amp; If(in_PageKey, &quot;&quot;) &amp; &quot; | Url=&quot; &amp; If(in_Url, &quot;&quot;) &amp; &quot; | Selector=&quot; &amp; If(in_ContentSelector, &quot;&quot;)]" />
+    <Assign sap2010:Annotation.AnnotationText="Initializes out_Items using the frozen ExtractedItems schema." DisplayName="Init out_Items DataTable" sap:VirtualizedContainerService.HintSize="721.6,219.2" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataTable">[out_Items]</OutArgument>
       </Assign.To>
@@ -103,19 +138,19 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Add ExtractedItems Columns" sap:VirtualizedContainerService.HintSize="486,320" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[{&quot;PageKey&quot;, &quot;ItemType&quot;, &quot;ItemKey&quot;, &quot;SourceUrl&quot;, &quot;Content&quot;}]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Add ExtractedItems Columns" sap:VirtualizedContainerService.HintSize="721.6,348.8" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[{&quot;PageKey&quot;, &quot;ItemType&quot;, &quot;ItemKey&quot;, &quot;SourceUrl&quot;, &quot;Content&quot;}]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="colName" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,220" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,218.4" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <InvokeMethod DisplayName="Add Column to out_Items" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add">
+            <InvokeMethod DisplayName="Add Column to out_Items" sap:VirtualizedContainerService.HintSize="416,158.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_1" MethodName="Add">
               <InvokeMethod.TargetObject>
                 <InArgument x:TypeArguments="sd:DataColumnCollection">[out_Items.Columns]</InArgument>
               </InvokeMethod.TargetObject>
@@ -125,18 +160,7 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <InvokeMethod sap2010:Annotation.AnnotationText="Adds one dummy test row to out_Items." DisplayName="Add Stub Row to out_Items" sap:VirtualizedContainerService.HintSize="486,195" sap2010:WorkflowViewState.IdRef="InvokeMethod_2" MethodName="Add">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-      <InvokeMethod.TargetObject>
-        <InArgument x:TypeArguments="sd:DataRowCollection">[out_Items.Rows]</InArgument>
-      </InvokeMethod.TargetObject>
-      <InArgument x:TypeArguments="s:Object[]">[New Object() {If(in_PageKey, "stub_page"), "Paragraph", "stub_item_1", If(in_Url, "https://fmi.unibuc.ro/stub"), "Stub test content for page " &amp; If(in_PageKey, "stub_page")}]</InArgument>
-    </InvokeMethod>
-    <Assign sap2010:Annotation.AnnotationText="Initializes out_FileLinks with Url and Text columns." DisplayName="Init out_FileLinks DataTable" sap:VirtualizedContainerService.HintSize="486,145" sap2010:WorkflowViewState.IdRef="Assign_2">
+    <Assign sap2010:Annotation.AnnotationText="Initializes out_FileLinks with Url and Text columns." DisplayName="Init out_FileLinks DataTable" sap:VirtualizedContainerService.HintSize="721.6,205.6" sap2010:WorkflowViewState.IdRef="Assign_2">
       <Assign.To>
         <OutArgument x:TypeArguments="sd:DataTable">[out_FileLinks]</OutArgument>
       </Assign.To>
@@ -149,19 +173,19 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </Assign>
-    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Add FileLinks Columns" sap:VirtualizedContainerService.HintSize="486,320" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[{&quot;Url&quot;, &quot;Text&quot;}]">
+    <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="Add FileLinks Columns" sap:VirtualizedContainerService.HintSize="721.6,348.8" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[{&quot;Url&quot;, &quot;Text&quot;}]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="x:String">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:String" Name="colName" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,220" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="449.6,218.4" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <InvokeMethod DisplayName="Add Column to out_FileLinks" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="InvokeMethod_3" MethodName="Add">
+            <InvokeMethod DisplayName="Add Column to out_FileLinks" sap:VirtualizedContainerService.HintSize="416,158.4" sap2010:WorkflowViewState.IdRef="InvokeMethod_3" MethodName="Add">
               <InvokeMethod.TargetObject>
                 <InArgument x:TypeArguments="sd:DataColumnCollection">[out_FileLinks.Columns]</InArgument>
               </InvokeMethod.TargetObject>
@@ -171,16 +195,83 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <InvokeMethod sap2010:Annotation.AnnotationText="Adds one dummy PDF link to exercise the file-processing loop in Process.xaml." DisplayName="Add Stub Row to out_FileLinks" sap:VirtualizedContainerService.HintSize="486,195" sap2010:WorkflowViewState.IdRef="InvokeMethod_4" MethodName="Add">
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-      <InvokeMethod.TargetObject>
-        <InArgument x:TypeArguments="sd:DataRowCollection">[out_FileLinks.Rows]</InArgument>
-      </InvokeMethod.TargetObject>
-      <InArgument x:TypeArguments="s:Object[]">[New Object() {"https://fmi.unibuc.ro/demo/stub_document.pdf", "Stub PDF document"}]</InArgument>
-    </InvokeMethod>
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Burse – Facultatea de Matematică și Informati" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="721.6,1686.4" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="74493d76-5e4a-4faa-9d18-208dee501e6d" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,1492" sap2010:WorkflowViewState.IdRef="Sequence_4">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="686.4,1432" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3">
+              <ui:RetryScope.ActivityBody>
+                <ActivityAction>
+                  <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="684.8,1234.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <uix:NGoToUrl DisplayName="Go To URL - " sap:VirtualizedContainerService.HintSize="651.2,122.4" sap2010:WorkflowViewState.IdRef="NGoToUrl_1" ScopeIdentifier="74493d76-5e4a-4faa-9d18-208dee501e6d" Url="[in_Url]" Version="V5" />
+                    <uix:NCheckState DisplayName="Check App State 'Contestațiile se pot de…'" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="651.2,1052" sap2010:WorkflowViewState.IdRef="NCheckState_1" ScopeIdentifier="74493d76-5e4a-4faa-9d18-208dee501e6d" Timeout="20" Version="V5">
+                      <uix:NCheckState.IfExists>
+                        <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="649.6,542.4" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_2" Message="[&quot;Pagina incarcata: &quot; + in_PageKey]" />
+                          <uix:NGetText DisplayName="Get Text 'Depunere cereri burse s…'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="616,142.4" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="74493d76-5e4a-4faa-9d18-208dee501e6d" TextString="[pageText]" Version="V5">
+                            <uix:NGetText.Target>
+                              <uix:TargetAnchorable BrowserURL="fmi.unibuc.ro/studenti/burse" ContentHash="mMmHHZEjYkOzRZGOJg-nAA" DesignTimeRectangle="446, -1063, 1327, 3386" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='*entry-content*' /&gt;" Guid="e5a99d89-4204-4cf1-86ce-7c0c03b59c9d" InformativeScreenshot="bf48af743e4b895874fd5ffca252ddbc.jpg" Reference="jkrSxXQhukibuqfkCh9_Fg/22uqIfC7-kC4JLpAu7qnSg" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" SearchSteps="Selector, SemanticSelector" Version="V7" WaitForReadyArgument="Interactive" />
+                            </uix:NGetText.Target>
+                          </uix:NGetText>
+                          <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[pageText]" />
+                        </Sequence>
+                      </uix:NCheckState.IfExists>
+                      <uix:NCheckState.IfNotExists>
+                        <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="649.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <Throw Exception="[New Exception(&quot;Pagina nu s-a incarcat: &quot; + in_Url)]" sap:VirtualizedContainerService.HintSize="616,113.6" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                        </Sequence>
+                      </uix:NCheckState.IfNotExists>
+                      <uix:NCheckState.Target>
+                        <uix:TargetAnchorable BrowserURL="fmi.unibuc.ro/studenti/burse" ContentHash="PW3vr8BDxUicBOXVeVA01g" DesignTimeRectangle="446, -1063, 1327, 3386" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl tag='DIV' class='{0}' /&gt;&quot;, in_ContentSelector)]" Guid="7de76199-d332-4881-b1db-db785e602ab7" InformativeScreenshot="bf48af743e4b895874fd5ffca252ddbc.jpg" Reference="jkrSxXQhukibuqfkCh9_Fg/fP7f3j0rF0KukEMi47bBow" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive" />
+                      </uix:NCheckState.Target>
+                    </uix:NCheckState>
+                  </Sequence>
+                </ActivityAction>
+              </ui:RetryScope.ActivityBody>
+              <ui:RetryScope.Condition>
+                <ActivityFunc x:TypeArguments="x:Boolean" />
+              </ui:RetryScope.Condition>
+            </ui:RetryScope>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.OCREngine>
+        <ActivityFunc x:TypeArguments="sd1:Image, scg:IEnumerable(scg:KeyValuePair(sd2:Rectangle, x:String))">
+          <ActivityFunc.Argument>
+            <DelegateInArgument x:TypeArguments="sd1:Image" Name="Image" />
+          </ActivityFunc.Argument>
+        </ActivityFunc>
+      </uix:NApplicationCard.OCREngine>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-9, -9, 1938, 1038" BrowserType="Chrome" ContentHash="vMo-8kfd70uOq2hQd0YqNw" IconBase64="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" InformativeScreenshot="11c2a5c03f67a9af5e42dcbe11352dc4.jpg" Reference="jkrSxXQhukibuqfkCh9_Fg/VHPmNoZhrkS07-MVnfjeUg" Selector="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" Url="https://fmi.unibuc.ro/studenti/burse/" Version="V3">
+          <uix:TargetApp.SapInfo>
+            <uix:SAPElementInfo IsSapSubsystem="False" WebAutomationFramework="Default" />
+          </uix:TargetApp.SapInfo>
+        </uix:TargetApp>
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
   </Sequence>
 </Activity>

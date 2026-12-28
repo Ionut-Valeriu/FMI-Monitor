@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Burse – Facultatea de Matematică și Informati",
+  "Type": "Screen",
+  "Id": "VHPmNoZhrkS07-MVnfjeUg",
+  "Reference": "jkrSxXQhukibuqfkCh9_Fg/VHPmNoZhrkS07-MVnfjeUg",
+  "ParentRef": "jkrSxXQhukibuqfkCh9_Fg/GUAtlAYMM0iLAfDdxp6EJg",
+  "Created": "2026-12-28T12:57:50.6419236Z",
+  "Updated": "2026-12-28T12:57:50.6419236Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

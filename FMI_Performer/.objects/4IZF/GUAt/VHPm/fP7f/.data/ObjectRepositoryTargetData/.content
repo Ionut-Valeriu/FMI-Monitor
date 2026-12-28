@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="PW3vr8BDxUicBOXVeVA01g" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="fmi.unibuc.ro/studenti/burse" DesignTimeRectangle="446, -1063, 1327, 3386" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="[string.Format(&quot;&lt;webctrl tag='DIV' class='{0}' /&gt;&quot;, in_ContentSelector)]" Guid="7de76199-d332-4881-b1db-db785e602ab7" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="bf48af743e4b895874fd5ffca252ddbc.jpg" xmlns="">0cQMwpeT-5U2w9g7jrjnvCA</imageRef>
+    </TargetAnchorable>
+    <scg:List x:TypeArguments="ObjectRepositoryVariableData" x:Key="Variables" Capacity="1">
+      <ObjectRepositoryVariableData DefaultValue="*entry-content*" IsVariable="False" Name="in_ContentSelector" />
+    </scg:List>
+    <x:String x:Key="ActivityType">CheckState</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

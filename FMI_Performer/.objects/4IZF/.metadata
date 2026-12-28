@@ -1,0 +1,12 @@
+﻿{
+  "Name": "Burse – Facultatea de Matematică și Informatică - Google Chrome",
+  "Type": "App",
+  "Id": "4IZFwOyeE0a-KxxMM5cAsg",
+  "Reference": "jkrSxXQhukibuqfkCh9_Fg/4IZFwOyeE0a-KxxMM5cAsg",
+  "Created": "2026-12-28T12:57:50.1464051Z",
+  "Updated": "2026-12-28T12:57:50.1464051Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=26.10.11.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=26.10.0.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
