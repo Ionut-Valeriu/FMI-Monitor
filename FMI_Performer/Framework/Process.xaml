@@ -109,10 +109,14 @@
       <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
       <AssemblyReference>UiPath.Workflow</AssemblyReference>
       <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>UiPath.NPOI.Core</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence sap2010:Annotation.AnnotationText="Orchestrates monitoring for ONE FMI web page (one QueueItem):&#xA;1. Extract Key, Url, ContentSelector from TransactionItem.SpecificContent.&#xA;2. Scrape page (ScrapePage.xaml) → pageItems + fileLinks.&#xA;3. For each attached file link: classify via FileTypes → DownloadFile → ReadPdfItems / ReadExcelItems → Merge into pageItems.&#xA;4. Compare pageItems against active snapshot (CompareSnapshot.xaml) → pageDiffs + isFirstRun.&#xA;5. Write &lt;pageKey&gt;_items.xlsx to in_RunFolder; if Not isFirstRun and diffs exist, call SummarizeAI and write &lt;pageKey&gt;_diffs.xlsx + &lt;pageKey&gt;_summary.txt." DisplayName="Process" sap:VirtualizedContainerService.HintSize="640,3400" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Orchestrates monitoring for ONE FMI web page (one QueueItem):&#xA;1. Extract Key, Url, ContentSelector from TransactionItem.SpecificContent.&#xA;2. Scrape page (ScrapePage.xaml) → pageItems + fileLinks.&#xA;3. For each attached file link: classify via FileTypes → DownloadFile → ReadPdfItems / ReadExcelItems → Merge into pageItems.&#xA;4. Compare pageItems against active snapshot (CompareSnapshot.xaml) → pageDiffs + isFirstRun.&#xA;5. Write &lt;pageKey&gt;_items.xlsx to in_RunFolder; if Not isFirstRun and diffs exist, call SummarizeAI and write &lt;pageKey&gt;_diffs.xlsx + &lt;pageKey&gt;_summary.txt." DisplayName="Process" sap:VirtualizedContainerService.HintSize="897.2,8266.4" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
+      <Variable x:TypeArguments="scg:List(x:String)" Name="pageKeywords" />
       <Variable x:TypeArguments="x:String" Name="pageKey" />
       <Variable x:TypeArguments="x:String" Name="pageUrl" />
       <Variable x:TypeArguments="x:String" Name="contentSelector" />
@@ -132,22 +136,22 @@
         <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="606,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process for FMI page transaction.&quot;]" />
-    <Sequence sap2010:Annotation.AnnotationText="Step 1: Validate and extract Key, Url, and ContentSelector from TransactionItem.SpecificContent." DisplayName="1. Extract TransactionItem Fields" sap:VirtualizedContainerService.HintSize="606,720" sap2010:WorkflowViewState.IdRef="Sequence_2">
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="649.6,174.4" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process for FMI page transaction.&quot;]" />
+    <Sequence sap2010:Annotation.AnnotationText="Step 1: Validate and extract Key, Url, and ContentSelector from TransactionItem.SpecificContent." DisplayName="1. Extract TransactionItem Fields" sap:VirtualizedContainerService.HintSize="649.6,1400" sap2010:WorkflowViewState.IdRef="Sequence_2">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <If sap2010:Annotation.AnnotationText="Throws BusinessRuleException if QueueItem is missing mandatory Key or Url fields." Condition="[in_TransactionItem Is Nothing OrElse in_TransactionItem.SpecificContent Is Nothing OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;Key&quot;) OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;Url&quot;) OrElse String.IsNullOrWhiteSpace(If(in_TransactionItem.SpecificContent(&quot;Key&quot;), &quot;&quot;).ToString) OrElse String.IsNullOrWhiteSpace(If(in_TransactionItem.SpecificContent(&quot;Url&quot;), &quot;&quot;).ToString)]" DisplayName="Validate Mandatory SpecificContent Fields" sap:VirtualizedContainerService.HintSize="572,300" sap2010:WorkflowViewState.IdRef="If_1">
+      <If sap2010:Annotation.AnnotationText="Throws BusinessRuleException if QueueItem is missing mandatory Key or Url fields." Condition="[in_TransactionItem Is Nothing OrElse in_TransactionItem.SpecificContent Is Nothing OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;Key&quot;) OrElse Not in_TransactionItem.SpecificContent.ContainsKey(&quot;Url&quot;) OrElse String.IsNullOrWhiteSpace(If(in_TransactionItem.SpecificContent(&quot;Key&quot;), &quot;&quot;).ToString) OrElse String.IsNullOrWhiteSpace(If(in_TransactionItem.SpecificContent(&quot;Url&quot;), &quot;&quot;).ToString)]" DisplayName="Validate Mandatory SpecificContent Fields" sap:VirtualizedContainerService.HintSize="616,413.6" sap2010:WorkflowViewState.IdRef="If_1">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
         <If.Then>
-          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,174" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="449.6,173.6" sap2010:WorkflowViewState.IdRef="Sequence_3">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -166,7 +170,7 @@
           </Sequence>
         </If.Else>
       </If>
-      <Assign DisplayName="Assign pageKey" sap:VirtualizedContainerService.HintSize="572,114" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign DisplayName="Assign pageKey" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_1">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[pageKey]</OutArgument>
         </Assign.To>
@@ -174,7 +178,7 @@
           <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Key").ToString.Trim]</InArgument>
         </Assign.Value>
       </Assign>
-      <Assign DisplayName="Assign pageUrl" sap:VirtualizedContainerService.HintSize="572,114" sap2010:WorkflowViewState.IdRef="Assign_2">
+      <Assign DisplayName="Assign pageUrl" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_2">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[pageUrl]</OutArgument>
         </Assign.To>
@@ -182,7 +186,7 @@
           <InArgument x:TypeArguments="x:String">[in_TransactionItem.SpecificContent("Url").ToString.Trim]</InArgument>
         </Assign.Value>
       </Assign>
-      <Assign DisplayName="Assign contentSelector" sap:VirtualizedContainerService.HintSize="572,114" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign DisplayName="Assign contentSelector" sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_3">
         <Assign.To>
           <OutArgument x:TypeArguments="x:String">[contentSelector]</OutArgument>
         </Assign.To>
@@ -190,10 +194,19 @@
           <InArgument x:TypeArguments="x:String">[If(in_TransactionItem.SpecificContent.ContainsKey("ContentSelector") AndAlso in_TransactionItem.SpecificContent("ContentSelector") IsNot Nothing, in_TransactionItem.SpecificContent("ContentSelector").ToString, String.Empty)]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:LogMessage DisplayName="Log Page Being Processed" sap:VirtualizedContainerService.HintSize="572,175" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Processing page Key=&quot; &amp; pageKey &amp; &quot; | Url=&quot; &amp; pageUrl]" />
+      <Assign sap:VirtualizedContainerService.HintSize="616,174.4" sap2010:WorkflowViewState.IdRef="Assign_8">
+        <Assign.To>
+          <OutArgument x:TypeArguments="scg:List(x:String)">[pageKeywords]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="scg:List(x:String)">[If(in_TransactionItem.SpecificContent.ContainsKey("Keywords") AndAlso in_TransactionItem.SpecificContent("Keywords") IsNot Nothing AndAlso Not String.IsNullOrWhiteSpace(in_TransactionItem.SpecificContent("Keywords").ToString), Newtonsoft.Json.JsonConvert.DeserializeObject(Of List(Of String))(in_TransactionItem.SpecificContent("Keywords").ToString), New List(Of String))]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:LogMessage DisplayName="Log Page Being Processed" sap:VirtualizedContainerService.HintSize="616,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;Processing page Key=&quot; &amp; pageKey &amp; &quot; | Url=&quot; &amp; pageUrl]" />
     </Sequence>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Step 2: Scrapes the FMI page to extract page items (ExtractedItems) and links to attached PDF/Excel/Google Sheet files." DisplayName="2. Invoke ScrapePage Workflow" sap:VirtualizedContainerService.HintSize="606,220" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\ScrapePage.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Step 2: Scrapes the FMI page to extract page items (ExtractedItems) and links to attached PDF/Excel/Google Sheet files." DisplayName="2. Invoke ScrapePage Workflow" sap:VirtualizedContainerService.HintSize="649.6,236.8" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Workflows\ScrapePage.xaml">
       <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_Keywords">[pageKeywords]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_PageKey">[pageKey]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_Url">[pageUrl]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_ContentSelector">[contentSelector]</InArgument>
@@ -206,34 +219,34 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
-    <Sequence sap2010:Annotation.AnnotationText="Step 3: Loops over out_FileLinks, classifies each URL using Config.json FileTypes, downloads the file, parses it (PDF or Excel/GoogleSheet), and merges extracted rows into pageItems. Per-file errors are logged and skipped so other files on the page still process." DisplayName="3. Process Attached Files" sap:VirtualizedContainerService.HintSize="606,1200" sap2010:WorkflowViewState.IdRef="Sequence_5">
+    <Sequence sap2010:Annotation.AnnotationText="Step 3: Loops over out_FileLinks, classifies each URL using Config.json FileTypes, downloads the file, parses it (PDF or Excel/GoogleSheet), and merges extracted rows into pageItems. Per-file errors are logged and skipped so other files on the page still process." DisplayName="3. Process Attached Files" sap:VirtualizedContainerService.HintSize="649.6,4330.4" sap2010:WorkflowViewState.IdRef="Sequence_5">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <If Condition="[fileLinks IsNot Nothing AndAlso fileLinks.Rows.Count &gt; 0]" DisplayName="If Page Has Attached File Links" sap:VirtualizedContainerService.HintSize="572,1100" sap2010:WorkflowViewState.IdRef="If_2">
+      <If Condition="[fileLinks IsNot Nothing AndAlso fileLinks.Rows.Count &gt; 0]" DisplayName="If Page Has Attached File Links" sap:VirtualizedContainerService.HintSize="616,4177.6" sap2010:WorkflowViewState.IdRef="If_2">
         <If.Then>
-          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="538,950" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="590.4,3991.2" sap2010:WorkflowViewState.IdRef="Sequence_6">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each File Link Row" sap:VirtualizedContainerService.HintSize="504,890" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[fileLinks.Rows]">
+            <ui:ForEach x:TypeArguments="sd:DataRow" CurrentIndex="{x:Null}" DisplayName="For Each File Link Row" sap:VirtualizedContainerService.HintSize="556.8,3931.2" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[fileLinks.Rows]">
               <ui:ForEach.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
                     <DelegateInArgument x:TypeArguments="sd:DataRow" Name="fileRow" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Process Single File Link" sap:VirtualizedContainerService.HintSize="470,760" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                  <Sequence DisplayName="Process Single File Link" sap:VirtualizedContainerService.HintSize="555.2,3809.6" sap2010:WorkflowViewState.IdRef="Sequence_7">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <Assign DisplayName="Assign fileUrl" sap:VirtualizedContainerService.HintSize="436,114" sap2010:WorkflowViewState.IdRef="Assign_4">
+                    <Assign DisplayName="Assign fileUrl" sap:VirtualizedContainerService.HintSize="521.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_4">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[fileUrl]</OutArgument>
                       </Assign.To>
@@ -241,7 +254,7 @@
                         <InArgument x:TypeArguments="x:String">[If(fileRow("Url"), "").ToString.Trim]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <Assign DisplayName="Reset matchedFileType" sap:VirtualizedContainerService.HintSize="436,114" sap2010:WorkflowViewState.IdRef="Assign_5">
+                    <Assign DisplayName="Reset matchedFileType" sap:VirtualizedContainerService.HintSize="521.6,174.4" sap2010:WorkflowViewState.IdRef="Assign_5">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[matchedFileType]</OutArgument>
                       </Assign.To>
@@ -249,32 +262,32 @@
                         <InArgument x:TypeArguments="x:String">[String.Empty]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <If sap2010:Annotation.AnnotationText="Matches fileUrl against FileTypes rules in Config.json (first match wins)." Condition="[Not String.IsNullOrWhiteSpace(fileUrl) AndAlso in_JsonConfig IsNot Nothing AndAlso in_JsonConfig(&quot;FileTypes&quot;) IsNot Nothing]" DisplayName="Classify File Link via Config FileTypes" sap:VirtualizedContainerService.HintSize="436,420" sap2010:WorkflowViewState.IdRef="If_3">
+                    <If sap2010:Annotation.AnnotationText="Matches fileUrl against FileTypes rules in Config.json (first match wins)." Condition="[Not String.IsNullOrWhiteSpace(fileUrl) AndAlso in_JsonConfig IsNot Nothing AndAlso in_JsonConfig(&quot;FileTypes&quot;) IsNot Nothing]" DisplayName="Classify File Link via Config FileTypes" sap:VirtualizedContainerService.HintSize="521.6,828.8" sap2010:WorkflowViewState.IdRef="If_3">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                         </scg:Dictionary>
                       </sap:WorkflowViewStateService.ViewState>
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="434,300" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="484.8,602.4" sap2010:WorkflowViewState.IdRef="Sequence_8">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each FileType Rule" sap:VirtualizedContainerService.HintSize="400,240" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[CType(in_JsonConfig(&quot;FileTypes&quot;), JArray)]">
+                          <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each FileType Rule" sap:VirtualizedContainerService.HintSize="451.2,542.4" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[CType(in_JsonConfig(&quot;FileTypes&quot;), JArray)]">
                             <ui:ForEach.Body>
                               <ActivityAction x:TypeArguments="njl:JToken">
                                 <ActivityAction.Argument>
                                   <DelegateInArgument x:TypeArguments="njl:JToken" Name="ftRule" />
                                 </ActivityAction.Argument>
-                                <Sequence DisplayName="Check FileType Rule" sap:VirtualizedContainerService.HintSize="366,180" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                                <Sequence DisplayName="Check FileType Rule" sap:VirtualizedContainerService.HintSize="449.6,420.8" sap2010:WorkflowViewState.IdRef="Sequence_9">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[String.IsNullOrEmpty(matchedFileType) AndAlso fileUrl.IndexOf(ftRule(&quot;UrlContains&quot;).ToString, StringComparison.OrdinalIgnoreCase) &gt;= 0]" DisplayName="If Url Contains Pattern" sap:VirtualizedContainerService.HintSize="332,120" sap2010:WorkflowViewState.IdRef="If_4">
+                                  <If Condition="[String.IsNullOrEmpty(matchedFileType) AndAlso fileUrl.IndexOf(ftRule(&quot;UrlContains&quot;).ToString, StringComparison.OrdinalIgnoreCase) &gt;= 0]" DisplayName="If Url Contains Pattern" sap:VirtualizedContainerService.HintSize="416,360.8" sap2010:WorkflowViewState.IdRef="If_4">
                                     <If.Then>
                                       <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="330,174" sap2010:WorkflowViewState.IdRef="Sequence_10">
                                         <sap:WorkflowViewStateService.ViewState>
@@ -309,7 +322,7 @@
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="434,25" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="484.8,24.8" sap2010:WorkflowViewState.IdRef="Sequence_12">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -318,28 +331,28 @@
                         </Sequence>
                       </If.Else>
                     </If>
-                    <If Condition="[Not String.IsNullOrWhiteSpace(matchedFileType)]" DisplayName="If File Type Matched" sap:VirtualizedContainerService.HintSize="436,680" sap2010:WorkflowViewState.IdRef="If_5">
+                    <If Condition="[Not String.IsNullOrWhiteSpace(matchedFileType)]" DisplayName="If File Type Matched" sap:VirtualizedContainerService.HintSize="521.6,2572" sap2010:WorkflowViewState.IdRef="If_5">
                       <If.Then>
-                        <Sequence DisplayName="Download, Parse, and Merge File" sap:VirtualizedContainerService.HintSize="434,520" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                        <Sequence DisplayName="Download, Parse, and Merge File" sap:VirtualizedContainerService.HintSize="520,2184.8" sap2010:WorkflowViewState.IdRef="Sequence_13">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <TryCatch sap2010:Annotation.AnnotationText="Handles Exception #3 (file download failure or empty/corrupt file): logs a warning and continues processing remaining files." DisplayName="Try Download and Parse Attached File" sap:VirtualizedContainerService.HintSize="400,460" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                          <TryCatch sap2010:Annotation.AnnotationText="Handles Exception #3 (file download failure or empty/corrupt file): logs a warning and continues processing remaining files." DisplayName="Try Download and Parse Attached File" sap:VirtualizedContainerService.HintSize="486.4,2124.8" sap2010:WorkflowViewState.IdRef="TryCatch_1">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
                               </scg:Dictionary>
                             </sap:WorkflowViewStateService.ViewState>
                             <TryCatch.Try>
-                              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="400,600" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484.8,1697.6" sap2010:WorkflowViewState.IdRef="Sequence_14">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke DownloadFile Workflow" sap:VirtualizedContainerService.HintSize="366,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\DownloadFile.xaml">
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke DownloadFile Workflow" sap:VirtualizedContainerService.HintSize="451.2,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Workflows\DownloadFile.xaml">
                                   <ui:InvokeWorkflowFile.Arguments>
                                     <InArgument x:TypeArguments="x:String" x:Key="in_Url">[fileUrl]</InArgument>
                                     <InArgument x:TypeArguments="x:String" x:Key="in_FileType">[matchedFileType]</InArgument>
@@ -347,7 +360,7 @@
                                     <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[downloadedFilePath]</OutArgument>
                                   </ui:InvokeWorkflowFile.Arguments>
                                 </ui:InvokeWorkflowFile>
-                                <Assign DisplayName="Reset fileItems" sap:VirtualizedContainerService.HintSize="366,114" sap2010:WorkflowViewState.IdRef="Assign_7">
+                                <Assign DisplayName="Reset fileItems" sap:VirtualizedContainerService.HintSize="451.2,174.4" sap2010:WorkflowViewState.IdRef="Assign_7">
                                   <Assign.To>
                                     <OutArgument x:TypeArguments="sd:DataTable">[fileItems]</OutArgument>
                                   </Assign.To>
@@ -355,15 +368,15 @@
                                     <InArgument x:TypeArguments="sd:DataTable">[Nothing]</InArgument>
                                   </Assign.Value>
                                 </Assign>
-                                <If Condition="[matchedFileType.Equals(&quot;PdfNative&quot;, StringComparison.OrdinalIgnoreCase) OrElse matchedFileType.Equals(&quot;PdfScanned&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Route by FileType (PDF vs Excel/GoogleSheet)" sap:VirtualizedContainerService.HintSize="366,420" sap2010:WorkflowViewState.IdRef="If_6">
+                                <If Condition="[matchedFileType.Equals(&quot;PdfNative&quot;, StringComparison.OrdinalIgnoreCase) OrElse matchedFileType.Equals(&quot;PdfScanned&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Route by FileType (PDF vs Excel/GoogleSheet)" sap:VirtualizedContainerService.HintSize="451.2,880.8" sap2010:WorkflowViewState.IdRef="If_6">
                                   <If.Then>
-                                    <Sequence DisplayName="Read PDF File" sap:VirtualizedContainerService.HintSize="364,237" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                                    <Sequence DisplayName="Read PDF File" sap:VirtualizedContainerService.HintSize="449.6,227.2" sap2010:WorkflowViewState.IdRef="Sequence_15">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ReadPdfItems Workflow" sap:VirtualizedContainerService.HintSize="330,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\ReadPdfItems.xaml">
+                                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke ReadPdfItems Workflow" sap:VirtualizedContainerService.HintSize="416,167.2" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Workflows\ReadPdfItems.xaml">
                                         <ui:InvokeWorkflowFile.Arguments>
                                           <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[downloadedFilePath]</InArgument>
                                           <InArgument x:TypeArguments="x:Boolean" x:Key="in_IsScanned">[matchedFileType.Equals("PdfScanned", StringComparison.OrdinalIgnoreCase)]</InArgument>
@@ -375,13 +388,13 @@
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence DisplayName="Check Excel or GoogleSheet" sap:VirtualizedContainerService.HintSize="364,280" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                                    <Sequence DisplayName="Check Excel or GoogleSheet" sap:VirtualizedContainerService.HintSize="449.6,483.2" sap2010:WorkflowViewState.IdRef="Sequence_16">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <If Condition="[matchedFileType.Equals(&quot;Excel&quot;, StringComparison.OrdinalIgnoreCase) OrElse matchedFileType.Equals(&quot;GoogleSheet&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If Excel or GoogleSheet" sap:VirtualizedContainerService.HintSize="330,220" sap2010:WorkflowViewState.IdRef="If_7">
+                                      <If Condition="[matchedFileType.Equals(&quot;Excel&quot;, StringComparison.OrdinalIgnoreCase) OrElse matchedFileType.Equals(&quot;GoogleSheet&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If Excel or GoogleSheet" sap:VirtualizedContainerService.HintSize="416,423.2" sap2010:WorkflowViewState.IdRef="If_7">
                                         <If.Then>
                                           <Sequence DisplayName="Read Excel File" sap:VirtualizedContainerService.HintSize="328,237" sap2010:WorkflowViewState.IdRef="Sequence_17">
                                             <sap:WorkflowViewStateService.ViewState>
@@ -412,7 +425,7 @@
                                     </Sequence>
                                   </If.Else>
                                 </If>
-                                <If Condition="[fileItems IsNot Nothing AndAlso fileItems.Rows.Count &gt; 0]" DisplayName="If File Returned Items, Merge into pageItems" sap:VirtualizedContainerService.HintSize="366,260" sap2010:WorkflowViewState.IdRef="If_8">
+                                <If Condition="[fileItems IsNot Nothing AndAlso fileItems.Rows.Count &gt; 0]" DisplayName="If File Returned Items, Merge into pageItems" sap:VirtualizedContainerService.HintSize="451.2,406.4" sap2010:WorkflowViewState.IdRef="If_8">
                                   <If.Then>
                                     <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="364,220" sap2010:WorkflowViewState.IdRef="Sequence_19">
                                       <sap:WorkflowViewStateService.ViewState>
@@ -441,19 +454,19 @@
                                   <ActivityAction.Argument>
                                     <DelegateInArgument x:TypeArguments="s:Exception" Name="fileEx" />
                                   </ActivityAction.Argument>
-                                  <Sequence DisplayName="Log File Processing Error" sap:VirtualizedContainerService.HintSize="400,235" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                  <Sequence DisplayName="Log File Processing Error" sap:VirtualizedContainerService.HintSize="484.8,225.6" sap2010:WorkflowViewState.IdRef="Sequence_21">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:LogMessage DisplayName="Log Warning File Error" sap:VirtualizedContainerService.HintSize="366,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Failed to download or parse attached file '&quot; &amp; fileUrl &amp; &quot;' (Type=&quot; &amp; matchedFileType &amp; &quot;): &quot; &amp; fileEx.Message]" />
+                                    <ui:LogMessage DisplayName="Log Warning File Error" sap:VirtualizedContainerService.HintSize="451.2,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Warn" Message="[&quot;Failed to download or parse attached file '&quot; &amp; fileUrl &amp; &quot;' (Type=&quot; &amp; matchedFileType &amp; &quot;): &quot; &amp; fileEx.Message]" />
                                   </Sequence>
                                 </ActivityAction>
                               </Catch>
                             </TryCatch.Catches>
                             <TryCatch.Finally>
-                              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="400,25" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="484.8,24.8" sap2010:WorkflowViewState.IdRef="Sequence_22">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -465,13 +478,13 @@
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence DisplayName="Skip Unclassified Link" sap:VirtualizedContainerService.HintSize="434,235" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                        <Sequence DisplayName="Skip Unclassified Link" sap:VirtualizedContainerService.HintSize="520,225.6" sap2010:WorkflowViewState.IdRef="Sequence_23">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <ui:LogMessage DisplayName="Log Skipped File Link" sap:VirtualizedContainerService.HintSize="400,175" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Skipping unclassified file link (no FileTypes match): &quot; &amp; fileUrl]" />
+                          <ui:LogMessage DisplayName="Log Skipped File Link" sap:VirtualizedContainerService.HintSize="486.4,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Skipping unclassified file link (no FileTypes match): &quot; &amp; fileUrl]" />
                         </Sequence>
                       </If.Else>
                     </If>
@@ -482,7 +495,7 @@
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="No Attached Files" sap:VirtualizedContainerService.HintSize="538,25" sap2010:WorkflowViewState.IdRef="Sequence_24">
+          <Sequence DisplayName="No Attached Files" sap:VirtualizedContainerService.HintSize="590.4,24.8" sap2010:WorkflowViewState.IdRef="Sequence_24">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -492,7 +505,7 @@
         </If.Else>
       </If>
     </Sequence>
-    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Step 4: Compares all merged pageItems against the active snapshot (Snapshot.xlsx or Snapshot_demo.xlsx) and returns pageDiffs + isFirstRun." DisplayName="4. Invoke CompareSnapshot Workflow" sap:VirtualizedContainerService.HintSize="606,220" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\CompareSnapshot.xaml">
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" sap2010:Annotation.AnnotationText="Step 4: Compares all merged pageItems against the active snapshot (Snapshot.xlsx or Snapshot_demo.xlsx) and returns pageDiffs + isFirstRun." DisplayName="4. Invoke CompareSnapshot Workflow" sap:VirtualizedContainerService.HintSize="649.6,253.6" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_5" UnSafe="False" WorkflowFileName="Workflows\CompareSnapshot.xaml">
       <ui:InvokeWorkflowFile.Arguments>
         <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Items">[pageItems]</InArgument>
         <InArgument x:TypeArguments="x:String" x:Key="in_SnapshotPath">[in_SnapshotPath]</InArgument>
@@ -505,52 +518,52 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeWorkflowFile>
-    <Sequence sap2010:Annotation.AnnotationText="Step 5: Always writes &lt;pageKey&gt;_items.xlsx to in_RunFolder (for UpdateSnapshot in End Process). If Not isFirstRun and diffs exist, generates AI summary and writes &lt;pageKey&gt;_diffs.xlsx + &lt;pageKey&gt;_summary.txt." DisplayName="5. Write Page Artifacts to RunFolder" sap:VirtualizedContainerService.HintSize="606,960" sap2010:WorkflowViewState.IdRef="Sequence_25">
+    <Sequence sap2010:Annotation.AnnotationText="Step 5: Always writes &lt;pageKey&gt;_items.xlsx to in_RunFolder (for UpdateSnapshot in End Process). If Not isFirstRun and diffs exist, generates AI summary and writes &lt;pageKey&gt;_diffs.xlsx + &lt;pageKey&gt;_summary.txt." DisplayName="5. Write Page Artifacts to RunFolder" sap:VirtualizedContainerService.HintSize="649.6,1770.4" sap2010:WorkflowViewState.IdRef="Sequence_25">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
-      <ui:WriteRange AddHeaders="True" sap2010:Annotation.AnnotationText="Saves all extracted items for this page so End Process can update the snapshot after email succeeds." DataTable="[pageItems]" DisplayName="Write &lt;pageKey&gt;_items.xlsx" sap:VirtualizedContainerService.HintSize="572,175" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Items" StartingCell="A1" WorkbookPath="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_items.xlsx&quot;)]">
+      <ui:WriteRange sap2010:Annotation.AnnotationText="Saves all extracted items for this page so End Process can update the snapshot after email succeeds." DataTable="[pageItems]" DisplayName="Write &lt;pageKey&gt;_items.xlsx" sap:VirtualizedContainerService.HintSize="616,339.2" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="Items" StartingCell="A1" WorkbookPath="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_items.xlsx&quot;)]">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
       </ui:WriteRange>
-      <If sap2010:Annotation.AnnotationText="Writes diff and summary artifacts only when this is not the first run and at least one change was detected." Condition="[Not isFirstRun AndAlso pageDiffs IsNot Nothing AndAlso pageDiffs.Rows.Count &gt; 0]" DisplayName="If Changes Detected (Not First Run)" sap:VirtualizedContainerService.HintSize="572,720" sap2010:WorkflowViewState.IdRef="If_9">
+      <If sap2010:Annotation.AnnotationText="Writes diff and summary artifacts only when this is not the first run and at least one change was detected." Condition="[Not isFirstRun AndAlso pageDiffs IsNot Nothing AndAlso pageDiffs.Rows.Count &gt; 0]" DisplayName="If Changes Detected (Not First Run)" sap:VirtualizedContainerService.HintSize="616,1287.2" sap2010:WorkflowViewState.IdRef="If_9">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
         <If.Then>
-          <Sequence DisplayName="Generate Summary and Save Diff Artifacts" sap:VirtualizedContainerService.HintSize="538,620" sap2010:WorkflowViewState.IdRef="Sequence_26">
+          <Sequence DisplayName="Generate Summary and Save Diff Artifacts" sap:VirtualizedContainerService.HintSize="449.6,855.2" sap2010:WorkflowViewState.IdRef="Sequence_26">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke SummarizeAI Workflow" sap:VirtualizedContainerService.HintSize="504,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\SummarizeAI.xaml">
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Invoke SummarizeAI Workflow" sap:VirtualizedContainerService.HintSize="416,176" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_6" UnSafe="False" WorkflowFileName="Workflows\SummarizeAI.xaml">
               <ui:InvokeWorkflowFile.Arguments>
                 <InArgument x:TypeArguments="sd:DataTable" x:Key="in_Diffs">[pageDiffs]</InArgument>
                 <OutArgument x:TypeArguments="x:String" x:Key="out_Summary">[pageSummary]</OutArgument>
               </ui:InvokeWorkflowFile.Arguments>
             </ui:InvokeWorkflowFile>
-            <ui:WriteRange AddHeaders="True" DataTable="[pageDiffs]" DisplayName="Write &lt;pageKey&gt;_diffs.xlsx" sap:VirtualizedContainerService.HintSize="504,148" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Diffs" StartingCell="A1" WorkbookPath="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_diffs.xlsx&quot;)]" />
-            <ui:WriteTextFile File="{x:Null}" DisplayName="Write &lt;pageKey&gt;_summary.txt" FileName="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_summary.txt&quot;)]" sap:VirtualizedContainerService.HintSize="504,165" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[If(pageSummary, String.Empty)]" />
-            <ui:LogMessage DisplayName="Log Saved Diffs and Summary" sap:VirtualizedContainerService.HintSize="504,175" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Saved &quot; &amp; pageKey &amp; &quot;_diffs.xlsx and &quot; &amp; pageKey &amp; &quot;_summary.txt (&quot; &amp; pageDiffs.Rows.Count.ToString &amp; &quot; change(s)).&quot;]" />
+            <ui:WriteRange DataTable="[pageDiffs]" DisplayName="Write &lt;pageKey&gt;_diffs.xlsx" sap:VirtualizedContainerService.HintSize="416,278.4" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Diffs" StartingCell="A1" WorkbookPath="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_diffs.xlsx&quot;)]" />
+            <ui:WriteTextFile File="{x:Null}" Output="{x:Null}" DisplayName="Write &lt;pageKey&gt;_summary.txt" FileName="[System.IO.Path.Combine(in_RunFolder, pageKey &amp; &quot;_summary.txt&quot;)]" sap:VirtualizedContainerService.HintSize="416,175.2" sap2010:WorkflowViewState.IdRef="WriteTextFile_1" Text="[If(pageSummary, String.Empty)]" />
+            <ui:LogMessage DisplayName="Log Saved Diffs and Summary" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_5" Level="Info" Message="[&quot;Saved &quot; &amp; pageKey &amp; &quot;_diffs.xlsx and &quot; &amp; pageKey &amp; &quot;_summary.txt (&quot; &amp; pageDiffs.Rows.Count.ToString &amp; &quot; change(s)).&quot;]" />
           </Sequence>
         </If.Then>
         <If.Else>
-          <Sequence DisplayName="No Changes or First Run" sap:VirtualizedContainerService.HintSize="538,235" sap2010:WorkflowViewState.IdRef="Sequence_27">
+          <Sequence DisplayName="No Changes or First Run" sap:VirtualizedContainerService.HintSize="449.6,225.6" sap2010:WorkflowViewState.IdRef="Sequence_27">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:LogMessage DisplayName="Log No Diffs Written" sap:VirtualizedContainerService.HintSize="504,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;No diff/summary files written for page '&quot; &amp; pageKey &amp; &quot;' (isFirstRun=&quot; &amp; isFirstRun.ToString &amp; &quot;, diffs=&quot; &amp; If(pageDiffs IsNot Nothing, pageDiffs.Rows.Count.ToString, &quot;0&quot;) &amp; &quot;).&quot;]" />
+            <ui:LogMessage DisplayName="Log No Diffs Written" sap:VirtualizedContainerService.HintSize="416,165.6" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;No diff/summary files written for page '&quot; &amp; pageKey &amp; &quot;' (isFirstRun=&quot; &amp; isFirstRun.ToString &amp; &quot;, diffs=&quot; &amp; If(pageDiffs IsNot Nothing, pageDiffs.Rows.Count.ToString, &quot;0&quot;) &amp; &quot;).&quot;]" />
           </Sequence>
         </If.Else>
       </If>

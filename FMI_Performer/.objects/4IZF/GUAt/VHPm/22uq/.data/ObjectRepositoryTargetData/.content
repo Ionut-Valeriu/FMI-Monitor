@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-16"?>
-<ObjectRepositoryTargetData ContentHash="mMmHHZEjYkOzRZGOJg-nAA" Reference="jkrSxXQhukibuqfkCh9_Fg/22uqIfC7-kC4JLpAu7qnSg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<ObjectRepositoryTargetData ContentHash="XLz7owyZsUSWmHT6O09KNQ" Reference="jkrSxXQhukibuqfkCh9_Fg/22uqIfC7-kC4JLpAu7qnSg" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <ObjectRepositoryTargetData.Data>
-    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="fmi.unibuc.ro/studenti/burse" DesignTimeRectangle="446, -1063, 1327, 3386" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl tag='DIV' class='*entry-content*' /&gt;" Guid="e5a99d89-4204-4cf1-86ce-7c0c03b59c9d" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" SearchSteps="Selector, SemanticSelector" Version="V7" WaitForReadyArgument="Interactive">
-      <imageRef attrName="InformativeScreenshot" originalValue="bf48af743e4b895874fd5ffca252ddbc.jpg" xmlns="">03K7IsIwU20qu86DE4rK-zg</imageRef>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="fmi.unibuc.ro/studenti/burse" DesignTimeRectangle="446, -1063, 1327, 3386" ElementType="Text" ElementVisibilityArgument="Interactive" FullSelectorArgument="[&quot;&lt;webctrl tag='DIV' class='&quot; &amp; in_ContentSelector &amp; &quot;' /&gt;&quot;]" Guid="e5a99d89-4204-4cf1-86ce-7c0c03b59c9d" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Burse – Facultatea de Matematică și Informatică' /&gt;" SearchSteps="Selector" Version="V7" WaitForReadyArgument="Interactive">
+      <imageRef attrName="InformativeScreenshot" originalValue="bf48af743e4b895874fd5ffca252ddbc.jpg" xmlns="">0YX1nhq-5XkGtneFhz30pwA</imageRef>
     </TargetAnchorable>
     <x:String x:Key="ActivityType">GetText</x:String>
   </ObjectRepositoryTargetData.Data>
