@@ -135,7 +135,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="STUB (Stream B) — ScrapePage&#xA;To be replaced with real web scraping logic for fmi.unibuc.ro.&#xA;Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) with 1 dummy test row each." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="897.2,492" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) ." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="903.2,475.65666666666664" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="pageText" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtLinks" />
@@ -221,7 +221,7 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Burse – Facultatea de Matematică și Informati" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="451.2,196" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="74493d76-5e4a-4faa-9d18-208dee501e6d" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Burse – Facultatea de Matematică și Informati" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="449.6,56.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="74493d76-5e4a-4faa-9d18-208dee501e6d" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
