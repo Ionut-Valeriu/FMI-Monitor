@@ -136,7 +136,7 @@
       <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence sap2010:Annotation.AnnotationText="Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) ." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="755.6,7539.2" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Returns out_Items (ExtractedItems) and out_FileLinks (Url, Text) ." DisplayName="ScrapePage" sap:VirtualizedContainerService.HintSize="755.6,7516" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:String" Name="pageText" />
       <Variable x:TypeArguments="sd:DataTable" Name="dtLinks" />
@@ -222,13 +222,13 @@
         </ActivityAction>
       </ui:ForEach.Body>
     </ui:ForEach>
-    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Burse – Facultatea de Matematică și Informati" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="721.6,6196.8" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="74493d76-5e4a-4faa-9d18-208dee501e6d" Version="V2">
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="[UiPath.UIAutomationNext.Enums.NAppCloseMode.Always]" DisplayName="Burse – Facultatea de Matematică și Informati" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="721.6,6173.6" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" OpenMode="[UiPath.UIAutomationNext.Enums.NAppOpenMode.IfNotOpen]" ScopeGuid="74493d76-5e4a-4faa-9d18-208dee501e6d" Version="V2">
       <uix:NApplicationCard.Body>
         <ActivityAction x:TypeArguments="x:Object">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,5993.6" sap2010:WorkflowViewState.IdRef="Sequence_4">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="720,5970.4" sap2010:WorkflowViewState.IdRef="Sequence_4">
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -321,7 +321,7 @@
                 </Sequence>
               </If.Else>
             </If>
-            <Assign sap2010:Annotation.AnnotationText="taiem textul mare la fiecare linie goala si sarim peste liniile goale, stergem spatiile de la capete si transformam spatiile multiple intr-un singur spatiu, apoi eliminam liniile inutile de 1-3 caractere" sap:VirtualizedContainerService.HintSize="521.6,252" sap2010:WorkflowViewState.IdRef="Assign_35">
+            <Assign sap2010:Annotation.AnnotationText="taiem textul mare la fiecare linie goala si sarim peste liniile goale, stergem spatiile de la capete si transformam spatiile multiple intr-un singur spatiu, apoi eliminam liniile inutile de 1-3 caractere" sap:VirtualizedContainerService.HintSize="686.4,252" sap2010:WorkflowViewState.IdRef="Assign_35">
               <Assign.To>
                 <OutArgument x:TypeArguments="scg:List(x:String)">[paragraphs]</OutArgument>
               </Assign.To>
@@ -391,7 +391,7 @@
                 </scg:Dictionary>
               </sap:WorkflowViewStateService.ViewState>
             </ui:ForEach>
-            <If Condition="[dtLinks IsNot Nothing AndAlso dtLinks.Rows.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="686.4,2572" sap2010:WorkflowViewState.IdRef="If_3">
+            <If Condition="[dtLinks IsNot Nothing AndAlso dtLinks.Rows.Count &gt; 0]" sap:VirtualizedContainerService.HintSize="556.8,2548.8" sap2010:WorkflowViewState.IdRef="If_3">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsPinned">False</x:Boolean>
@@ -472,7 +472,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                 </Assign>
-                                <If sap2010:Annotation.AnnotationText="fisier descarcabil (daca url-ul contine extensiile de fisiere sau e docs/spreadsheet) SAU linkul contine un keyword&#xD;&#xA;toate folderele drive intra mereu in out_Items ca &quot;Link&quot;, dar nu si in out_FileLinks (nu sunt descarcate)" Condition="[isFileLink OrElse linkUrl.IndexOf(&quot;drive.google.com/drive/folders&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0 OrElse in_Keywords Is Nothing OrElse in_Keywords.Count = 0 OrElse in_Keywords.Any(Function(kw) linkText.IndexOf(kw, StringComparison.OrdinalIgnoreCase) &gt;= 0 OrElse linkUrl.IndexOf(kw, StringComparison.OrdinalIgnoreCase) &gt;= 0)]" sap:VirtualizedContainerService.HintSize="451.2,608.8" sap2010:WorkflowViewState.IdRef="If_5">
+                                <If sap2010:Annotation.AnnotationText="fisier descarcabil (daca url-ul contine extensiile de fisiere sau e docs/spreadsheet) SAU linkul contine un keyword&#xA;toate folderele drive intra mereu in out_Items ca &quot;Link&quot;, dar nu si in out_FileLinks (nu sunt descarcate)" Condition="[isFileLink OrElse linkUrl.IndexOf(&quot;drive.google.com/drive/folders&quot;, StringComparison.OrdinalIgnoreCase) &gt;= 0 OrElse in_Keywords Is Nothing OrElse in_Keywords.Count = 0 OrElse in_Keywords.Any(Function(kw) linkText.IndexOf(kw, StringComparison.OrdinalIgnoreCase) &gt;= 0 OrElse linkUrl.IndexOf(kw, StringComparison.OrdinalIgnoreCase) &gt;= 0)]" sap:VirtualizedContainerService.HintSize="451.2,608.8" sap2010:WorkflowViewState.IdRef="If_5">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
