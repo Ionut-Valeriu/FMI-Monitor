@@ -11,7 +11,8 @@
     { "UrlContains": ".pdf", "Type": "PdfNative" },
     { "UrlContains": "spreadsheets", "Type": "GoogleSheet" },
     { "UrlContains": ".xlsx", "Type": "Excel" },
-    { "UrlContains": "drive.google.com/file", "Type": "PdfNative" }
+    { "UrlContains": "drive.google.com/file", "Type": "PdfNative" },
+    { "UrlContains": "docs.google.com/document", "Type": "PdfNative" }
   ],
   "EmailTo": "recipient@example.com",
   "DemoMode": true,
