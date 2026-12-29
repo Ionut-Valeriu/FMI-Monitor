@@ -2,15 +2,42 @@
   "Pages": [
     {
       "Key": "burse",
-      "Url": "https://fmi.unibuc.ro/...",
-      "ContentSelector": "<html ... />",
-      "Keywords": ["bursă", "burse", "cuantum"]
+      "Url": "https://fmi.unibuc.ro/studenti/burse/",
+      "ContentSelector": "*entry-content*",
+      "Keywords": ["burs", "cuantum", "list", "contestat", "beneficiar"]
+    },
+    {
+      "Key": "cazare",
+      "Url": "https://fmi.unibuc.ro/cazare/",
+      "ContentSelector": "*entry-content*",
+      "Keywords": ["cazar", "camin", "cămin", "etap", "repartiz", "tarif", "locur"]
+    },
+    {
+      "Key": "practica",
+      "Url": "https://fmi.unibuc.ro/practica/",
+      "ContentSelector": "*entry-content*",
+      "Keywords": ["practic", "adeverin", "conven", "acord", "stagi", "termen"]
+    },
+    {
+      "Key": "anunturi",
+      "Url": "https://fmi.unibuc.ro/anunturi-secretariat/",
+      "ContentSelector": "*posts-wrapper*",
+      "Keywords": ["burs", "cazar", "practic", "examen", "tax", "reclasific", "echivalar", "secretariat"]
+    },
+    {
+      "Key": "examene",
+      "Url": "https://fmi.unibuc.ro/examene/",
+      "ContentSelector": "*entry-content*",
+      "Keywords": []
     }
   ],
   "FileTypes": [
     { "UrlContains": ".pdf", "Type": "PdfNative" },
     { "UrlContains": "spreadsheets", "Type": "GoogleSheet" },
     { "UrlContains": ".xlsx", "Type": "Excel" },
+    { "UrlContains": ".xls", "Type": "Excel" },
+    { "UrlContains": "1ltY_dY4xkmT3ssxh-UlCUNRBH3zKXuX9", "Type": "PdfScanned" },
+    { "UrlContains": "1cji__JXfB36lTdI5alQmRpn5tHzHicYN", "Type": "PdfScanned" },
     { "UrlContains": "drive.google.com/file", "Type": "PdfNative" },
     { "UrlContains": "docs.google.com/document", "Type": "PdfNative" }
   ],
